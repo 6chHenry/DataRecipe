@@ -1,0 +1,153 @@
+{
+  "task_id": "R010",
+  "task_name": "多物品排序",
+  "node_num": 19,
+  "task_node_num": 19,
+  "description": "机器人先将水果切成块，再将水果堆叠起来，然后将文具按类别整理，接着将玩具按蓝色分类，再将蔬菜切成块，最后将蔬菜堆叠起来。",
+  "emergency": "机器人在切割水果时，红色的水果意外滑落并砸到了正在工作的切菜刀，导致刀片损坏无法继续使用。",
+  "recovery": "更换一把新的切菜刀，然后将红色水果重新摆放好，继续进行切割和堆叠任务。",
+  "objects": [
+    {
+      "category": "fruit",
+      "name": "apple",
+      "attributes": [
+        "red",
+        "round"
+      ],
+      "affordance": [
+        "cut",
+        "stack"
+      ],
+      "logic_graph": {}
+    },
+    {
+      "category": "vegetable",
+      "name": "carrot",
+      "attributes": [
+        "orange",
+        "cylindrical"
+      ],
+      "affordance": [
+        "cut",
+        "stack"
+      ],
+      "logic_graph": {}
+    },
+    {
+      "category": "toy",
+      "name": "wooden block",
+      "attributes": [
+        "brown",
+        "rectangular"
+      ],
+      "affordance": [
+        "stack",
+        "sort"
+      ],
+      "logic_graph": {}
+    },
+    {
+      "category": "stationery",
+      "name": "pencil",
+      "attributes": [
+        "gray",
+        "cylindrical"
+      ],
+      "affordance": [
+        "stack",
+        "sort"
+      ],
+      "logic_graph": {}
+    },
+    {
+      "category": "toy",
+      "name": "plastic cube",
+      "attributes": [
+        "blue",
+        "cube"
+      ],
+      "affordance": [
+        "stack",
+        "sort"
+      ],
+      "logic_graph": {}
+    }
+  ],
+  "logic_graph": {
+    "fruit.affordance.cut": [
+      "vegetable.affordance.cut",
+      "vegetable.affordance.stack"
+    ],
+    "fruit.affordance.stack": [
+      "toy.affordance.sort",
+      "stationery.affordance.sort",
+      "vegetable.affordance.stack"
+    ],
+    "fruit.attribute.red": [
+      "fruit.affordance.cut"
+    ],
+    "fruit.attribute.round": [
+      "fruit.affordance.cut"
+    ],
+    "stationery.affordance.sort": [
+      "toy.affordance.sort"
+    ],
+    "stationery.affordance.stack": [
+      "stationery.affordance.sort"
+    ],
+    "stationery.attribute.cylindrical": [
+      "toy.attribute.cube",
+      "toy.attribute.rectangular"
+    ],
+    "stationery.attribute.gray": [
+      "stationery.affordance.stack",
+      "stationery.affordance.sort",
+      "fruit.affordance.stack"
+    ],
+    "toy.affordance.sort": [
+      "stationery.affordance.sort",
+      "toy.affordance.stack",
+      "vegetable.affordance.cut"
+    ],
+    "toy.affordance.stack": [
+      "fruit.affordance.stack",
+      "toy.affordance.sort",
+      "stationery.affordance.stack",
+      "stationery.affordance.sort"
+    ],
+    "toy.attribute.blue": [
+      "toy.affordance.sort",
+      "toy.affordance.cut"
+    ],
+    "toy.attribute.brown": [
+      "toy.affordance.sort"
+    ],
+    "toy.attribute.cube": [
+      "toy.attribute.blue",
+      "toy.affordance.sort",
+      "stationery.affordance.sort"
+    ],
+    "toy.attribute.rectangular": [
+      "toy.affordance.sort",
+      "toy.attribute.brown"
+    ],
+    "vegetable.affordance.cut": [
+      "vegetable.affordance.stack",
+      "toy.affordance.sort"
+    ],
+    "vegetable.affordance.stack": [
+      "stationery.affordance.stack"
+    ],
+    "vegetable.attribute.cylindrical": [
+      "vegetable.affordance.stack",
+      "vegetable.affordance.cut",
+      "stationery.attribute.cylindrical"
+    ],
+    "vegetable.attribute.orange": [
+      "vegetable.affordance.stack",
+      "vegetable.affordance.cut",
+      "toy.affordance.sort"
+    ],
+    "toy.affordance.cut": []
+  }
+}

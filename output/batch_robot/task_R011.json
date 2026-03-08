@@ -1,0 +1,146 @@
+{
+  "task_id": "R011",
+  "task_name": "夹取操作",
+  "node_num": 18,
+  "task_node_num": 18,
+  "description": "打开容器，取出物体和工具，将物体放入容器，使用轻质工具搬运物体至容器中。",
+  "emergency": "容器的盖子意外松动并掉落，导致物体和工具散落一地，无法继续任务。",
+  "recovery": "拾起掉落的盖子，重新盖紧容器，然后继续任务。",
+  "objects": [
+    {
+      "category": "tool",
+      "name": "plastic tweezer",
+      "attributes": [
+        "plastic",
+        "lightweight",
+        "disposable"
+      ],
+      "affordance": [
+        "grasp",
+        "transfer"
+      ],
+      "logic_graph": {}
+    },
+    {
+      "category": "object",
+      "name": "small metal washer",
+      "attributes": [
+        "metallic",
+        "round",
+        "flat"
+      ],
+      "affordance": [
+        "pick up",
+        "place"
+      ],
+      "logic_graph": {}
+    },
+    {
+      "category": "object",
+      "name": "plastic bead",
+      "attributes": [
+        "plastic",
+        "small",
+        "colorful"
+      ],
+      "affordance": [
+        "pick up",
+        "place"
+      ],
+      "logic_graph": {}
+    },
+    {
+      "category": "container",
+      "name": "cardboard box",
+      "attributes": [
+        "cardboard",
+        "flimsy",
+        "open top"
+      ],
+      "affordance": [
+        "contain",
+        "transport"
+      ],
+      "logic_graph": {}
+    }
+  ],
+  "logic_graph": {
+    "container.affordance.contain": [
+      "object.affordance.pick up",
+      "tool.affordance.grasp",
+      "tool.affordance.transfer"
+    ],
+    "container.affordance.transport": [
+      "tool.affordance.transfer",
+      "object.attribute.flat"
+    ],
+    "container.attribute.cardboard": [
+      "container.attribute.flimsy"
+    ],
+    "container.attribute.flimsy": [
+      "container.affordance.transport",
+      "container.attribute.cardboard"
+    ],
+    "container.attribute.open top": [
+      "container.affordance.contain",
+      "container.affordance.transport"
+    ],
+    "object.affordance.pick up": [
+      "tool.affordance.grasp",
+      "tool.affordance.transfer"
+    ],
+    "object.affordance.place": [
+      "container.affordance.contain",
+      "object.affordance.pick up",
+      "container.affordance.transport"
+    ],
+    "object.attribute.colorful": [
+      "object.affordance.pick up",
+      "object.attribute.round"
+    ],
+    "object.attribute.flat": [
+      "tool.affordance.grasp",
+      "tool.affordance.transfer"
+    ],
+    "object.attribute.metallic": [
+      "tool.affordance.grasp",
+      "tool.affordance.transfer"
+    ],
+    "object.attribute.plastic": [
+      "tool.affordance.grasp",
+      "tool.affordance.transfer",
+      "container.affordance.transport"
+    ],
+    "object.attribute.round": [
+      "object.affordance.pick up",
+      "tool.affordance.grasp"
+    ],
+    "object.attribute.small": [
+      "object.affordance.pick up",
+      "tool.affordance.grasp"
+    ],
+    "tool.affordance.grasp": [
+      "tool.affordance.transfer",
+      "container.attribute.cardboard"
+    ],
+    "tool.affordance.transfer": [
+      "container.attribute.cardboard"
+    ],
+    "tool.attribute.disposable": [
+      "object.affordance.place",
+      "object.affordance.pick up",
+      "tool.affordance.grasp",
+      "tool.affordance.transfer"
+    ],
+    "tool.attribute.lightweight": [
+      "tool.affordance.grasp",
+      "tool.affordance.transfer",
+      "tool.attribute.disposable"
+    ],
+    "tool.attribute.plastic": [
+      "container.affordance.transport",
+      "tool.affordance.grasp",
+      "tool.affordance.transfer"
+    ]
+  }
+}

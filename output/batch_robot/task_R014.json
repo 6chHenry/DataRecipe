@@ -1,0 +1,80 @@
+{
+  "task_id": "R014",
+  "task_name": "纸张翻页",
+  "node_num": 9,
+  "task_node_num": 9,
+  "description": "读取纸质书的页面，使其纸张变平，然后撕下一张纸。",
+  "emergency": "硬cover的书在尝试翻开页面时突然松动，导致书页掉出。",
+  "recovery": "将书轻轻压平，然后小心地一页页翻开，确保书页平整不折叠。",
+  "objects": [
+    {
+      "category": "book",
+      "name": "textbook",
+      "attributes": [
+        "hardcover",
+        "paperback"
+      ],
+      "affordance": [
+        "read",
+        "turn page"
+      ],
+      "logic_graph": {}
+    },
+    {
+      "category": "paper",
+      "name": "newspaper",
+      "attributes": [
+        "folded",
+        "flat"
+      ],
+      "affordance": [
+        "unfold",
+        "tear",
+        "read"
+      ],
+      "logic_graph": {}
+    }
+  ],
+  "logic_graph": {
+    "book.affordance.read": [
+      "paper.affordance.tear",
+      "paper.attribute.folded",
+      "book.attribute.paperback"
+    ],
+    "book.affordance.turn page": [
+      "paper.attribute.folded",
+      "paper.affordance.read"
+    ],
+    "book.attribute.hardcover": [
+      "book.affordance.turn page"
+    ],
+    "book.attribute.paperback": [
+      "book.affordance.read",
+      "paper.attribute.flat",
+      "paper.affordance.read",
+      "book.affordance.turn page"
+    ],
+    "paper.affordance.read": [
+      "book.attribute.hardcover"
+    ],
+    "paper.affordance.tear": [
+      "paper.attribute.folded",
+      "paper.attribute.flat"
+    ],
+    "paper.affordance.unfold": [
+      "paper.affordance.tear",
+      "paper.attribute.folded",
+      "paper.attribute.flat",
+      "book.affordance.turn page"
+    ],
+    "paper.attribute.flat": [
+      "paper.affordance.unfold",
+      "paper.affordance.read"
+    ],
+    "paper.attribute.folded": [
+      "paper.affordance.tear",
+      "paper.attribute.flat",
+      "book.affordance.read"
+    ]
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "task_id": "R007",
+  "task_name": "倒水操作",
+  "node_num": 16,
+  "task_node_num": 16,
+  "description": "拿起玻璃杯，将其倾斜倒入水壶中，然后拿起塑料勺搅拌并提起，最后将水壶提起倒水到玻璃杯中。",
+  "emergency": "由于水壶的隔热把手损坏，操作者在提起水壶时水壶意外滑落并摔碎。",
+  "recovery": "更换新的具有隔热把手的水壶，并确保其牢固安装在水壶上。",
+  "objects": [
+    {
+      "category": "kettle",
+      "name": "plastic kettle",
+      "attributes": [
+        "lightweight",
+        "transparent",
+        "thermal handle"
+      ],
+      "affordance": [
+        "pour",
+        "lift",
+        "carry"
+      ],
+      "logic_graph": {}
+    },
+    {
+      "category": "glass",
+      "name": "clear glass cup",
+      "attributes": [
+        "heat resistant",
+        "clear",
+        "lightweight"
+      ],
+      "affordance": [
+        "hold",
+        "pour into"
+      ],
+      "logic_graph": {}
+    },
+    {
+      "category": "plastic",
+      "name": "spoon",
+      "attributes": [
+        "lightweight",
+        "plastic",
+        "curved"
+      ],
+      "affordance": [
+        "stir",
+        "lift",
+        "carry"
+      ],
+      "logic_graph": {}
+    }
+  ],
+  "logic_graph": {
+    "glass.affordance.hold": [
+      "plastic.affordance.stir",
+      "plastic.affordance.lift",
+      "glass.affordance.pour into",
+      "glass.attribute.heat resistant",
+      "plastic.affordance.carry"
+    ],
+    "glass.affordance.pour into": [
+      "glass.attribute.heat resistant",
+      "kettle.affordance.carry",
+      "kettle.affordance.pour"
+    ],
+    "glass.attribute.clear": [
+      "glass.affordance.hold",
+      "glass.affordance.pour into",
+      "kettle.affordance.lift"
+    ],
+    "glass.attribute.heat resistant": [
+      "plastic.affordance.carry"
+    ],
+    "glass.attribute.lightweight": [],
+    "kettle.affordance.carry": [
+      "plastic.affordance.carry",
+      "kettle.attribute.lightweight"
+    ],
+    "kettle.affordance.lift": [
+      "plastic.affordance.lift",
+      "kettle.affordance.carry"
+    ],
+    "kettle.affordance.pour": [
+      "glass.affordance.hold",
+      "glass.attribute.clear"
+    ],
+    "kettle.attribute.lightweight": [
+      "kettle.affordance.carry",
+      "kettle.affordance.lift",
+      "plastic.affordance.carry",
+      "glass.attribute.lightweight"
+    ],
+    "kettle.attribute.thermal handle": [
+      "kettle.affordance.pour",
+      "glass.attribute.heat resistant",
+      "kettle.affordance.carry",
+      "glass.affordance.pour into"
+    ],
+    "kettle.attribute.transparent": [],
+    "plastic.affordance.carry": [
+      "glass.attribute.lightweight"
+    ],
+    "plastic.affordance.lift": [
+      "plastic.affordance.carry",
+      "kettle.affordance.carry"
+    ],
+    "plastic.affordance.stir": [
+      "plastic.affordance.lift",
+      "plastic.affordance.carry"
+    ],
+    "plastic.attribute.curved": [
+      "plastic.affordance.stir",
+      "plastic.affordance.lift",
+      "plastic.affordance.carry"
+    ],
+    "plastic.attribute.lightweight": [
+      "plastic.affordance.carry",
+      "plastic.affordance.lift",
+      "plastic.affordance.stir"
+    ],
+    "plastic.attribute.plastic": [
+      "plastic.affordance.carry",
+      "plastic.affordance.lift",
+      "plastic.attribute.lightweight"
+    ]
+  }
+}

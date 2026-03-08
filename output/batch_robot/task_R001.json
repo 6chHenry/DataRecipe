@@ -1,0 +1,132 @@
+{
+  "task_id": "R001",
+  "task_name": "水果装盘",
+  "node_num": 16,
+  "task_node_num": 16,
+  "description": "将水果削皮切片，然后将其和餐具一起转移。",
+  "emergency": "水果突然滑落并摔碎在地上，导致无法继续削皮和切片。",
+  "recovery": "捡起摔碎的水果，清理地面，检查是否有可用的新水果以继续削皮和切片。",
+  "objects": [
+    {
+      "category": "fruit",
+      "name": "apple",
+      "attributes": [
+        "red",
+        "round"
+      ],
+      "affordance": [
+        "cut",
+        "slice"
+      ],
+      "logic_graph": {}
+    },
+    {
+      "category": "fruit",
+      "name": "orange",
+      "attributes": [
+        "orange",
+        "spherical"
+      ],
+      "affordance": [
+        "peel",
+        "segment"
+      ],
+      "logic_graph": {}
+    },
+    {
+      "category": "dishware",
+      "name": "china plate",
+      "attributes": [
+        "white",
+        "durable"
+      ],
+      "affordance": [
+        "carry",
+        "display"
+      ],
+      "logic_graph": {}
+    },
+    {
+      "category": "tool",
+      "name": "plastic tongs",
+      "attributes": [
+        "light",
+        "flexible"
+      ],
+      "affordance": [
+        "grasp",
+        "transfer"
+      ],
+      "logic_graph": {}
+    }
+  ],
+  "logic_graph": {
+    "dishware.affordance.carry": [
+      "tool.affordance.transfer"
+    ],
+    "dishware.affordance.display": [
+      "dishware.attribute.durable",
+      "dishware.affordance.carry",
+      "fruit.affordance.cut"
+    ],
+    "dishware.attribute.durable": [
+      "dishware.attribute.white"
+    ],
+    "dishware.attribute.white": [
+      "tool.affordance.grasp",
+      "tool.affordance.transfer"
+    ],
+    "fruit.affordance.cut": [
+      "fruit.affordance.slice",
+      "fruit.affordance.peel"
+    ],
+    "fruit.affordance.peel": [
+      "tool.affordance.grasp",
+      "tool.affordance.transfer"
+    ],
+    "fruit.affordance.segment": [
+      "fruit.affordance.cut",
+      "fruit.affordance.slice",
+      "fruit.affordance.peel"
+    ],
+    "fruit.affordance.slice": [
+      "dishware.affordance.carry",
+      "tool.affordance.grasp",
+      "tool.affordance.transfer"
+    ],
+    "fruit.attribute.orange": [
+      "fruit.affordance.cut",
+      "fruit.affordance.slice",
+      "fruit.affordance.peel",
+      "dishware.affordance.display"
+    ],
+    "fruit.attribute.red": [
+      "fruit.affordance.cut",
+      "fruit.affordance.slice",
+      "fruit.affordance.peel"
+    ],
+    "fruit.attribute.round": [
+      "fruit.affordance.cut",
+      "fruit.affordance.slice",
+      "fruit.affordance.peel"
+    ],
+    "fruit.attribute.spherical": [
+      "fruit.affordance.slice",
+      "fruit.affordance.peel"
+    ],
+    "tool.affordance.grasp": [
+      "tool.affordance.transfer"
+    ],
+    "tool.affordance.transfer": [
+      "tool.attribute.light"
+    ],
+    "tool.attribute.flexible": [
+      "tool.affordance.grasp",
+      "tool.affordance.transfer",
+      "dishware.affordance.carry"
+    ],
+    "tool.attribute.light": [
+      "tool.affordance.transfer"
+    ]
+  }
+}

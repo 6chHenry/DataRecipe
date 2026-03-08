@@ -1,0 +1,92 @@
+{
+  "task_id": "R012",
+  "task_name": "袋口封闭",
+  "node_num": 11,
+  "task_node_num": 11,
+  "description": "拿起容器并握住，接着切割或切片食物，然后密封容器并再次握住，最后食用食物。",
+  "emergency": "容器因湿滑而从手中滑落摔碎，无法继续密封和食用食物。",
+  "recovery": "清洁容器并重新密封，然后根据需要切割食物以便食用。",
+  "objects": [
+    {
+      "category": "food item",
+      "name": "apple",
+      "attributes": [
+        "red",
+        "round"
+      ],
+      "affordance": [
+        "eat",
+        "cut"
+      ],
+      "logic_graph": {}
+    },
+    {
+      "category": "food item",
+      "name": "cheese",
+      "attributes": [
+        "white",
+        "square"
+      ],
+      "affordance": [
+        "eat",
+        "slice"
+      ],
+      "logic_graph": {}
+    },
+    {
+      "category": "container",
+      "name": "plastic bag",
+      "attributes": [
+        "clear",
+        "reusable"
+      ],
+      "affordance": [
+        "hold",
+        "seal"
+      ],
+      "logic_graph": {}
+    }
+  ],
+  "logic_graph": {
+    "container.affordance.hold": [
+      "food item.affordance.eat",
+      "container.affordance.seal"
+    ],
+    "container.affordance.seal": [
+      "container.affordance.hold",
+      "container.attribute.reusable",
+      "food item.affordance.eat"
+    ],
+    "container.attribute.clear": [
+      "container.affordance.hold",
+      "container.attribute.reusable"
+    ],
+    "container.attribute.reusable": [
+      "food item.affordance.slice",
+      "food item.affordance.eat"
+    ],
+    "food item.affordance.cut": [
+      "food item.affordance.slice"
+    ],
+    "food item.affordance.eat": [],
+    "food item.affordance.slice": [
+      "food item.affordance.eat"
+    ],
+    "food item.attribute.red": [
+      "food item.affordance.eat",
+      "food item.affordance.cut"
+    ],
+    "food item.attribute.round": [
+      "food item.affordance.slice",
+      "food item.affordance.eat"
+    ],
+    "food item.attribute.square": [
+      "food item.affordance.eat",
+      "food item.affordance.slice"
+    ],
+    "food item.attribute.white": [
+      "food item.affordance.eat",
+      "food item.affordance.cut"
+    ]
+  }
+}

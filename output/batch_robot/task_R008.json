@@ -1,0 +1,121 @@
+{
+  "task_id": "R008",
+  "task_name": "包装开启",
+  "node_num": 16,
+  "task_node_num": 16,
+  "description": "拿起箱子，打开它，取出变薄的白色物品并折起，使用锋利的金属工具切割该物品，然后打开箱子再次取出白色物品并折起。",
+  "emergency": "箱子因为过于沉重而滑落，导致任务无法继续进行。",
+  "recovery": "拿起箱子，减少其负担，使其能够被握住并继续任务。",
+  "objects": [
+    {
+      "category": "box",
+      "name": "corrugated cardboard box",
+      "attributes": [
+        "flat",
+        "rigid",
+        "brown"
+      ],
+      "affordance": [
+        "open",
+        "hold"
+      ],
+      "logic_graph": {}
+    },
+    {
+      "category": "item",
+      "name": "paper product",
+      "attributes": [
+        "white",
+        "thin",
+        "folded"
+      ],
+      "affordance": [
+        "remove",
+        "fold"
+      ],
+      "logic_graph": {}
+    },
+    {
+      "category": "tool",
+      "name": "scissors",
+      "attributes": [
+        "metal",
+        "sharp",
+        "two-handed"
+      ],
+      "affordance": [
+        "cut",
+        "open"
+      ],
+      "logic_graph": {}
+    }
+  ],
+  "logic_graph": {
+    "box.affordance.hold": [
+      "tool.affordance.open",
+      "tool.attribute.two-handed",
+      "box.affordance.open"
+    ],
+    "box.affordance.open": [
+      "box.attribute.flat",
+      "item.attribute.white"
+    ],
+    "box.attribute.brown": [
+      "box.affordance.open",
+      "box.attribute.flat"
+    ],
+    "box.attribute.flat": [
+      "tool.affordance.cut"
+    ],
+    "box.attribute.rigid": [
+      "box.affordance.hold",
+      "box.affordance.open",
+      "item.affordance.fold"
+    ],
+    "item.affordance.fold": [
+      "item.attribute.thin",
+      "box.attribute.flat"
+    ],
+    "item.affordance.remove": [
+      "tool.attribute.sharp",
+      "item.attribute.thin",
+      "tool.attribute.metal"
+    ],
+    "item.attribute.folded": [
+      "item.affordance.fold",
+      "box.affordance.remove"
+    ],
+    "item.attribute.thin": [
+      "box.attribute.flat"
+    ],
+    "item.attribute.white": [
+      "item.affordance.remove",
+      "item.affordance.fold",
+      "tool.affordance.open"
+    ],
+    "tool.affordance.cut": [
+      "item.affordance.remove",
+      "box.affordance.open",
+      "tool.attribute.sharp",
+      "box.attribute.brown"
+    ],
+    "tool.affordance.open": [
+      "tool.affordance.cut",
+      "box.affordance.open"
+    ],
+    "tool.attribute.metal": [
+      "item.affordance.fold",
+      "item.attribute.thin",
+      "box.affordance.hold"
+    ],
+    "tool.attribute.sharp": [
+      "item.affordance.fold",
+      "item.attribute.thin"
+    ],
+    "tool.attribute.two-handed": [
+      "tool.affordance.cut",
+      "tool.attribute.sharp"
+    ],
+    "box.affordance.remove": []
+  }
+}

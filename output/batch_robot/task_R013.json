@@ -1,0 +1,122 @@
+{
+  "task_id": "R013",
+  "task_name": "标签粘贴",
+  "node_num": 16,
+  "task_node_num": 16,
+  "description": "将标签纸贴在平滑的表面上，然后撕下标签纸。",
+  "emergency": "标签纸太小，无法牢固地粘在平滑表面上。",
+  "recovery": "使用更厚的标签纸并增加粘合剂的量。",
+  "objects": [
+    {
+      "category": "label paper",
+      "name": "sticky label",
+      "attributes": [
+        "small",
+        "thin",
+        "adhesive"
+      ],
+      "affordance": [
+        "stick",
+        "label"
+      ],
+      "logic_graph": {}
+    },
+    {
+      "category": "surface",
+      "name": "plastic box",
+      "attributes": [
+        "smooth",
+        "hard",
+        "flat"
+      ],
+      "affordance": [
+        "place",
+        "stick"
+      ],
+      "logic_graph": {}
+    },
+    {
+      "category": "adhesive",
+      "name": "scotch tape",
+      "attributes": [
+        "rerollable",
+        "adhesive",
+        "striped"
+      ],
+      "affordance": [
+        "stick",
+        "tear",
+        "wrap"
+      ],
+      "logic_graph": {}
+    }
+  ],
+  "logic_graph": {
+    "adhesive.affordance.stick": [
+      "surface.affordance.stick",
+      "label paper.affordance.label"
+    ],
+    "adhesive.affordance.tear": [
+      "label paper.attribute.thin",
+      "surface.affordance.place"
+    ],
+    "adhesive.affordance.wrap": [
+      "adhesive.attribute.rerollable",
+      "adhesive.affordance.tear"
+    ],
+    "adhesive.attribute.adhesive": [
+      "surface.affordance.stick",
+      "adhesive.affordance.wrap",
+      "adhesive.affordance.tear",
+      "adhesive.attribute.rerollable",
+      "label paper.attribute.adhesive"
+    ],
+    "adhesive.attribute.rerollable": [
+      "adhesive.affordance.tear",
+      "adhesive.attribute.striped"
+    ],
+    "adhesive.attribute.striped": [
+      "adhesive.affordance.tear"
+    ],
+    "label paper.affordance.label": [
+      "adhesive.affordance.wrap",
+      "adhesive.affordance.tear",
+      "surface.affordance.place"
+    ],
+    "label paper.affordance.stick": [
+      "adhesive.affordance.stick",
+      "surface.affordance.stick"
+    ],
+    "label paper.attribute.adhesive": [
+      "adhesive.affordance.stick",
+      "adhesive.affordance.tear",
+      "adhesive.attribute.adhesive",
+      "adhesive.attribute.rerollable"
+    ],
+    "label paper.attribute.small": [
+      "label paper.affordance.label",
+      "surface.affordance.stick"
+    ],
+    "label paper.attribute.thin": [
+      "surface.affordance.place",
+      "label paper.affordance.stick"
+    ],
+    "surface.affordance.place": [],
+    "surface.affordance.stick": [
+      "surface.affordance.place"
+    ],
+    "surface.attribute.flat": [
+      "adhesive.affordance.stick",
+      "surface.affordance.stick",
+      "surface.affordance.place",
+      "adhesive.affordance.tear"
+    ],
+    "surface.attribute.hard": [
+      "surface.affordance.place",
+      "adhesive.affordance.stick"
+    ],
+    "surface.attribute.smooth": [
+      "surface.affordance.stick"
+    ]
+  }
+}

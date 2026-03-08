@@ -1,0 +1,156 @@
+{
+  "task_id": "R006",
+  "task_name": "物品收纳",
+  "node_num": 18,
+  "task_node_num": 18,
+  "description": "拿起金属夹子，将其用于写字，同时将金属夹子叠放。",
+  "emergency": "金属夹子的金属片突然断裂，导致无法正常使用。",
+  "recovery": "取一根新的金属夹子替换断裂的金属夹子，确保新的金属夹子没有金属片断裂的风险。",
+  "objects": [
+    {
+      "category": "stationery",
+      "name": "pencil",
+      "attributes": [
+        "wooden",
+        "metal tip"
+      ],
+      "affordance": [
+        "write",
+        "hold"
+      ],
+      "logic_graph": {}
+    },
+    {
+      "category": "stationery",
+      "name": "eraser",
+      "attributes": [
+        "rubber",
+        "white"
+      ],
+      "affordance": [
+        "erase",
+        "hold"
+      ],
+      "logic_graph": {}
+    },
+    {
+      "category": "office supplies",
+      "name": "paperclip",
+      "attributes": [
+        "metal",
+        "small"
+      ],
+      "affordance": [
+        "clip",
+        "hold"
+      ],
+      "logic_graph": {}
+    },
+    {
+      "category": "stationery",
+      "name": "scrap paper",
+      "attributes": [
+        "white",
+        "thin"
+      ],
+      "affordance": [
+        "fold",
+        "tear"
+      ],
+      "logic_graph": {}
+    },
+    {
+      "category": "office supplies",
+      "name": "index card",
+      "attributes": [
+        "cardboard",
+        "white"
+      ],
+      "affordance": [
+        "write",
+        "stack"
+      ],
+      "logic_graph": {}
+    }
+  ],
+  "logic_graph": {
+    "office supplies.affordance.clip": [
+      "stationery.affordance.tear",
+      "stationery.affordance.erase",
+      "office supplies.affordance.write"
+    ],
+    "office supplies.affordance.hold": [
+      "office supplies.affordance.clip",
+      "office supplies.affordance.stack",
+      "stationery.affordance.hold"
+    ],
+    "office supplies.affordance.stack": [
+      "stationery.affordance.write",
+      "stationery.affordance.hold"
+    ],
+    "office supplies.affordance.write": [
+      "stationery.affordance.write",
+      "stationery.attribute.rubber",
+      "stationery.attribute.thin"
+    ],
+    "office supplies.attribute.cardboard": [
+      "office supplies.affordance.hold",
+      "office supplies.affordance.stack",
+      "stationery.attribute.white"
+    ],
+    "office supplies.attribute.metal": [
+      "stationery.attribute.metal tip",
+      "office supplies.attribute.white",
+      "office supplies.affordance.write"
+    ],
+    "office supplies.attribute.small": [
+      "office supplies.affordance.hold",
+      "office supplies.affordance.clip",
+      "office supplies.affordance.stack"
+    ],
+    "office supplies.attribute.white": [
+      "stationery.affordance.hold",
+      "stationery.affordance.write"
+    ],
+    "stationery.affordance.erase": [
+      "stationery.affordance.write",
+      "stationery.attribute.wooden",
+      "stationery.attribute.rubber",
+      "stationery.attribute.thin"
+    ],
+    "stationery.affordance.fold": [
+      "stationery.affordance.tear",
+      "stationery.affordance.hold"
+    ],
+    "stationery.affordance.hold": [
+      "stationery.affordance.write"
+    ],
+    "stationery.affordance.tear": [
+      "stationery.affordance.erase",
+      "stationery.attribute.thin",
+      "stationery.affordance.fold"
+    ],
+    "stationery.affordance.write": [],
+    "stationery.attribute.metal tip": [
+      "stationery.affordance.write",
+      "stationery.affordance.hold"
+    ],
+    "stationery.attribute.rubber": [
+      "stationery.affordance.hold",
+      "stationery.affordance.write"
+    ],
+    "stationery.attribute.thin": [
+      "stationery.affordance.hold",
+      "stationery.affordance.write"
+    ],
+    "stationery.attribute.white": [
+      "office supplies.affordance.write",
+      "office supplies.affordance.stack"
+    ],
+    "stationery.attribute.wooden": [
+      "stationery.affordance.hold",
+      "stationery.affordance.write",
+      "stationery.affordance.tear"
+    ]
+  }
+}

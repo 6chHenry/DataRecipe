@@ -1,0 +1,108 @@
+{
+  "task_id": "R004",
+  "task_name": "积木堆叠",
+  "node_num": 8,
+  "task_node_num": 8,
+  "description": "拿起一个蓝色的塑料玩具方块并堆叠它。",
+  "emergency": "玩具方块因为底部磨损而突然滑落。",
+  "recovery": "拾起绿色玩具方块，检查其底部磨损情况，使用粘合剂修复后重新放置并继续堆叠。",
+  "objects": [
+    {
+      "category": "toy block",
+      "name": "red block",
+      "attributes": [
+        "red",
+        "plastic"
+      ],
+      "affordance": [
+        "stack",
+        "color"
+      ],
+      "logic_graph": {}
+    },
+    {
+      "category": "toy block",
+      "name": "blue block",
+      "attributes": [
+        "blue",
+        "plastic"
+      ],
+      "affordance": [
+        "stack",
+        "color"
+      ],
+      "logic_graph": {}
+    },
+    {
+      "category": "toy block",
+      "name": "green block",
+      "attributes": [
+        "green",
+        "plastic"
+      ],
+      "affordance": [
+        "stack",
+        "color"
+      ],
+      "logic_graph": {}
+    },
+    {
+      "category": "toy block",
+      "name": "yellow block",
+      "attributes": [
+        "yellow",
+        "plastic"
+      ],
+      "affordance": [
+        "stack",
+        "color"
+      ],
+      "logic_graph": {}
+    },
+    {
+      "category": "toy block",
+      "name": "white block",
+      "attributes": [
+        "white",
+        "plastic"
+      ],
+      "affordance": [
+        "stack",
+        "color"
+      ],
+      "logic_graph": {}
+    }
+  ],
+  "logic_graph": {
+    "toy block.affordance.color": [
+      "toy block.attribute.blue"
+    ],
+    "toy block.affordance.stack": [
+      "toy block.affordance.color"
+    ],
+    "toy block.attribute.blue": [
+      "toy block.affordance.color",
+      "toy block.affordance.stack"
+    ],
+    "toy block.attribute.green": [
+      "toy block.affordance.color",
+      "toy block.affordance.stack"
+    ],
+    "toy block.attribute.plastic": [
+      "toy block.affordance.color",
+      "toy block.affordance.stack"
+    ],
+    "toy block.attribute.red": [
+      "toy block.affordance.color",
+      "toy block.affordance.stack"
+    ],
+    "toy block.attribute.white": [
+      "toy block.affordance.color",
+      "toy block.affordance.stack"
+    ],
+    "toy block.attribute.yellow": [
+      "toy block.affordance.color",
+      "toy block.affordance.stack"
+    ]
+  }
+}

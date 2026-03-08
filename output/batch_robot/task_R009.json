@@ -1,0 +1,93 @@
+{
+  "task_id": "R009",
+  "task_name": "海绵清洁",
+  "node_num": 10,
+  "task_node_num": 10,
+  "description": "拿起清洁工具进行除尘，拧干后擦拭餐具，再使用清洁工具擦拭餐具。",
+  "emergency": "在拧干清洁工具时，由于清洁工具不是lint-free材质，导致细小纤维脱落附着在餐具上。",
+  "recovery": "使用lint-free材质的清洁工具进行清洁和拧干，避免细小纤维脱落附着在餐具上。",
+  "objects": [
+    {
+      "category": "cleaning tool",
+      "name": "sponge",
+      "attributes": [
+        "soft",
+        "absorbent"
+      ],
+      "affordance": [
+        "cleaning",
+        "wringing"
+      ],
+      "logic_graph": {}
+    },
+    {
+      "category": "tableware",
+      "name": "paper towel",
+      "attributes": [
+        "thin",
+        "disposable"
+      ],
+      "affordance": [
+        "wiping",
+        "absorbing"
+      ],
+      "logic_graph": {}
+    },
+    {
+      "category": "cleaning tool",
+      "name": "microfiber cloth",
+      "attributes": [
+        "soft",
+        "lint-free"
+      ],
+      "affordance": [
+        "cleaning",
+        "dusting"
+      ],
+      "logic_graph": {}
+    }
+  ],
+  "logic_graph": {
+    "cleaning tool.affordance.cleaning": [
+      "cleaning tool.attribute.absorbent",
+      "cleaning tool.affordance.wringing",
+      "tableware.affordance.wiping"
+    ],
+    "cleaning tool.affordance.dusting": [
+      "cleaning tool.attribute.soft",
+      "cleaning tool.attribute.absorbent",
+      "cleaning tool.affordance.cleaning",
+      "tableware.affordance.wiping"
+    ],
+    "cleaning tool.affordance.wringing": [
+      "cleaning tool.attribute.absorbent",
+      "tableware.affordance.wiping"
+    ],
+    "cleaning tool.attribute.absorbent": [
+      "tableware.affordance.absorbing"
+    ],
+    "cleaning tool.attribute.lint-free": [
+      "cleaning tool.attribute.absorbent",
+      "cleaning tool.affordance.dusting"
+    ],
+    "cleaning tool.attribute.soft": [
+      "cleaning tool.affordance.wringing",
+      "cleaning tool.attribute.absorbent"
+    ],
+    "tableware.affordance.absorbing": [],
+    "tableware.affordance.wiping": [
+      "cleaning tool.affordance.wringing",
+      "tableware.attribute.thin",
+      "tableware.affordance.absorbing",
+      "cleaning tool.attribute.absorbent"
+    ],
+    "tableware.attribute.disposable": [
+      "cleaning tool.affordance.cleaning",
+      "cleaning tool.affordance.wringing",
+      "tableware.affordance.wiping"
+    ],
+    "tableware.attribute.thin": [
+      "tableware.affordance.absorbing"
+    ]
+  }
+}

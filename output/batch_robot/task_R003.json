@@ -1,0 +1,98 @@
+{
+  "task_id": "R003",
+  "task_name": "开启饮料瓶",
+  "node_num": 12,
+  "task_node_num": 12,
+  "description": "拿起瓶子，使其变为空瓶，旋转瓶盖，拿起瓶盖，擦拭瓶盖使其变干净，旋转瓶盖，将瓶盖放回瓶子上，拿起瓶子。",
+  "emergency": "瓶子在旋转瓶盖时滑落摔碎。",
+  "recovery": "拿起一块白色毛巾，清洁并吸收瓶子碎片，然后旋转瓶盖并移除，继续任务。",
+  "objects": [
+    {
+      "category": "bottle",
+      "name": "plastic bottle",
+      "attributes": [
+        "clear",
+        "light blue"
+      ],
+      "affordance": [
+        "grasp",
+        "pour"
+      ],
+      "logic_graph": {}
+    },
+    {
+      "category": "cap",
+      "name": "plastic cap",
+      "attributes": [
+        "colorful",
+        "round"
+      ],
+      "affordance": [
+        "rotate",
+        "remove"
+      ],
+      "logic_graph": {}
+    },
+    {
+      "category": "towel",
+      "name": "kitchen towel",
+      "attributes": [
+        "white",
+        "clean"
+      ],
+      "affordance": [
+        "absorb",
+        "clean"
+      ],
+      "logic_graph": {}
+    }
+  ],
+  "logic_graph": {
+    "bottle.affordance.grasp": [
+      "cap.attribute.colorful"
+    ],
+    "bottle.affordance.pour": [
+      "bottle.attribute.clear",
+      "cap.affordance.remove",
+      "cap.attribute.round"
+    ],
+    "bottle.attribute.clear": [
+      "bottle.affordance.grasp"
+    ],
+    "bottle.attribute.light blue": [
+      "cap.affordance.remove"
+    ],
+    "cap.affordance.remove": [
+      "bottle.affordance.grasp"
+    ],
+    "cap.affordance.rotate": [
+      "cap.affordance.remove",
+      "bottle.affordance.pour",
+      "bottle.affordance.grasp"
+    ],
+    "cap.attribute.colorful": [
+      "towel.affordance.clean"
+    ],
+    "cap.attribute.round": [
+      "cap.affordance.remove",
+      "cap.affordance.rotate",
+      "bottle.affordance.pour"
+    ],
+    "towel.affordance.absorb": [
+      "towel.attribute.white"
+    ],
+    "towel.affordance.clean": [
+      "towel.affordance.absorb",
+      "towel.attribute.white",
+      "cap.affordance.rotate"
+    ],
+    "towel.attribute.clean": [
+      "towel.affordance.absorb",
+      "towel.attribute.white"
+    ],
+    "towel.attribute.white": [
+      "cap.affordance.remove",
+      "cap.attribute.colorful"
+    ]
+  }
+}

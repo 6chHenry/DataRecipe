@@ -1,0 +1,146 @@
+{
+  "task_id": "R015",
+  "task_name": "盖子开合",
+  "node_num": 16,
+  "task_node_num": 16,
+  "description": "打开容器，展示其内容，确认容器为绿色且材质为金属。",
+  "emergency": "在打开容器时，容器因材质松脆而破裂，无法展示其内部内容。",
+  "recovery": "使用其他材质坚硬的容器来展示内部内容。",
+  "objects": [
+    {
+      "category": "container",
+      "name": "glass jar",
+      "attributes": [
+        "translucent",
+        "smooth",
+        "red",
+        "plastic"
+      ],
+      "affordance": [
+        "open",
+        "display contents"
+      ],
+      "logic_graph": {}
+    },
+    {
+      "category": "container",
+      "name": "plastic tub",
+      "attributes": [
+        "lightweight",
+        "plastic material",
+        "blue"
+      ],
+      "affordance": [
+        "open",
+        "display contents"
+      ],
+      "logic_graph": {}
+    },
+    {
+      "category": "container",
+      "name": "metal tin",
+      "attributes": [
+        "durable",
+        "metallic",
+        "green",
+        "wood"
+      ],
+      "affordance": [
+        "open",
+        "display contents"
+      ],
+      "logic_graph": {}
+    },
+    {
+      "category": "container",
+      "name": "cardboard box",
+      "attributes": [
+        "flimsy",
+        "corrugated",
+        "yellow"
+      ],
+      "affordance": [
+        "open",
+        "display contents"
+      ],
+      "logic_graph": {}
+    }
+  ],
+  "logic_graph": {
+    "container.affordance.display contents": [
+      "container.attribute.yellow",
+      "container.attribute.translucent",
+      "container.attribute.blue",
+      "container.attribute.red"
+    ],
+    "container.affordance.open": [
+      "container.affordance.display contents",
+      "container.attribute.metallic"
+    ],
+    "container.attribute.blue": [
+      "container.attribute.plastic material",
+      "container.attribute.red"
+    ],
+    "container.attribute.corrugated": [
+      "container.attribute.flimsy",
+      "container.affordance.display contents",
+      "container.attribute.durable"
+    ],
+    "container.attribute.durable": [
+      "container.attribute.green",
+      "container.affordance.display contents"
+    ],
+    "container.attribute.flimsy": [
+      "container.attribute.yellow",
+      "container.affordance.display contents"
+    ],
+    "container.attribute.green": [
+      "container.attribute.metallic",
+      "container.attribute.blue",
+      "container.attribute.red",
+      "container.attribute.plastic"
+    ],
+    "container.attribute.lightweight": [
+      "container.attribute.plastic",
+      "container.attribute.flimsy",
+      "container.attribute.smooth"
+    ],
+    "container.attribute.metallic": [
+      "container.affordance.open",
+      "container.attribute.durable",
+      "container.attribute.lightweight",
+      "container.attribute.smooth",
+      "container.attribute.wood"
+    ],
+    "container.attribute.plastic": [
+      "container.attribute.plastic material",
+      "container.attribute.lightweight"
+    ],
+    "container.attribute.plastic material": [
+      "container.attribute.flimsy",
+      "container.attribute.smooth"
+    ],
+    "container.attribute.red": [
+      "container.attribute.translucent"
+    ],
+    "container.attribute.smooth": [
+      "container.attribute.translucent",
+      "container.affordance.display contents"
+    ],
+    "container.attribute.translucent": [
+      "container.attribute.red",
+      "container.attribute.blue"
+    ],
+    "container.attribute.wood": [
+      "container.attribute.metallic",
+      "container.attribute.durable",
+      "container.attribute.flimsy",
+      "container.attribute.smooth"
+    ],
+    "container.attribute.yellow": [
+      "container.attribute.translucent",
+      "container.attribute.blue",
+      "container.attribute.red"
+    ]
+  }
+}

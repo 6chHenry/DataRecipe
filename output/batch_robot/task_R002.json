@@ -1,0 +1,120 @@
+{
+  "task_id": "R002",
+  "task_name": "文具整理",
+  "node_num": 14,
+  "task_node_num": 14,
+  "description": "将文具放入塑料容器中并组织，确保尖锐文具和可擦除文具能正常使用。",
+  "emergency": "塑料容器意外破裂，导致尖锐文具和可擦除文具散落一地，无法正常组织和使用。",
+  "recovery": "清理散落的尖锐文具和可擦除文具，将它们分类放置于新的非塑料容器中，确保安全并恢复组织功能。",
+  "objects": [
+    {
+      "category": "stationery",
+      "name": "pencil",
+      "attributes": [
+        "sharp",
+        "wooden"
+      ],
+      "affordance": [
+        "write",
+        "store"
+      ],
+      "logic_graph": {}
+    },
+    {
+      "category": "stationery",
+      "name": "eraser",
+      "attributes": [
+        "soft",
+        "rubbery"
+      ],
+      "affordance": [
+        "erase",
+        "store"
+      ],
+      "logic_graph": {}
+    },
+    {
+      "category": "stationery",
+      "name": "paperclip",
+      "attributes": [
+        "metallic",
+        "flat"
+      ],
+      "affordance": [
+        "clip",
+        "store"
+      ],
+      "logic_graph": {}
+    },
+    {
+      "category": "container",
+      "name": "pencil holder",
+      "attributes": [
+        "plastic",
+        "round"
+      ],
+      "affordance": [
+        "contain",
+        "organize"
+      ],
+      "logic_graph": {}
+    }
+  ],
+  "logic_graph": {
+    "container.affordance.contain": [
+      "stationery.affordance.store"
+    ],
+    "container.affordance.organize": [
+      "stationery.affordance.write",
+      "stationery.affordance.clip"
+    ],
+    "container.attribute.plastic": [
+      "stationery.affordance.store",
+      "stationery.affordance.erase"
+    ],
+    "container.attribute.round": [
+      "container.affordance.organize",
+      "stationery.affordance.clip"
+    ],
+    "stationery.affordance.clip": [
+      "stationery.affordance.write"
+    ],
+    "stationery.affordance.erase": [
+      "stationery.affordance.write",
+      "stationery.attribute.wooden"
+    ],
+    "stationery.affordance.store": [
+      "stationery.affordance.write",
+      "stationery.affordance.erase",
+      "container.affordance.contain"
+    ],
+    "stationery.affordance.write": [
+      "stationery.attribute.sharp"
+    ],
+    "stationery.attribute.flat": [
+      "stationery.affordance.store",
+      "container.affordance.organize"
+    ],
+    "stationery.attribute.metallic": [
+      "stationery.attribute.sharp",
+      "stationery.affordance.clip",
+      "stationery.affordance.write"
+    ],
+    "stationery.attribute.rubbery": [
+      "stationery.affordance.erase",
+      "stationery.affordance.write",
+      "stationery.attribute.soft",
+      "container.affordance.organize"
+    ],
+    "stationery.attribute.sharp": [
+      "stationery.affordance.write",
+      "stationery.affordance.clip"
+    ],
+    "stationery.attribute.soft": [
+      "stationery.affordance.write"
+    ],
+    "stationery.attribute.wooden": [
+      "stationery.affordance.write"
+    ]
+  }
+}

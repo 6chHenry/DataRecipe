@@ -1,0 +1,88 @@
+{
+  "task_id": "R005",
+  "task_name": "毛巾折叠",
+  "node_num": 11,
+  "task_node_num": 11,
+  "description": "对纸张对齐，然后折叠纸张，同时将毛巾对齐并折叠。",
+  "emergency": "在对齐和折叠纸张时，纸张上的网格图案突然变得不清晰，导致对齐错误。",
+  "recovery": "重新检查纸张的平整度，使用毛巾轻压平整后再次对齐和折叠纸张。",
+  "objects": [
+    {
+      "category": "towel",
+      "name": "bath towel",
+      "attributes": [
+        "soft",
+        "white",
+        "large"
+      ],
+      "affordance": [
+        "fold",
+        "stack"
+      ],
+      "logic_graph": {}
+    },
+    {
+      "category": "paper",
+      "name": "towel fold guide",
+      "attributes": [
+        "thin",
+        "white",
+        "grid pattern"
+      ],
+      "affordance": [
+        "align",
+        "fold"
+      ],
+      "logic_graph": {}
+    }
+  ],
+  "logic_graph": {
+    "paper.affordance.align": [
+      "paper.affordance.fold",
+      "paper.attribute.grid pattern",
+      "paper.attribute.thin"
+    ],
+    "paper.affordance.fold": [
+      "paper.attribute.thin",
+      "paper.attribute.white",
+      "paper.affordance.align",
+      "paper.attribute.grid pattern",
+      "towel.affordance.fold"
+    ],
+    "paper.attribute.grid pattern": [],
+    "paper.attribute.thin": [
+      "paper.affordance.align",
+      "towel.affordance.stack"
+    ],
+    "paper.attribute.white": [
+      "paper.affordance.align",
+      "paper.attribute.grid pattern",
+      "towel.attribute.white"
+    ],
+    "towel.affordance.fold": [
+      "towel.affordance.stack",
+      "towel.attribute.soft"
+    ],
+    "towel.affordance.stack": [
+      "paper.affordance.align"
+    ],
+    "towel.attribute.large": [
+      "towel.affordance.stack",
+      "towel.affordance.fold",
+      "towel.attribute.soft",
+      "towel.attribute.white",
+      "paper.attribute.white"
+    ],
+    "towel.attribute.soft": [
+      "towel.affordance.fold",
+      "towel.affordance.stack"
+    ],
+    "towel.attribute.white": [
+      "towel.affordance.fold",
+      "towel.affordance.stack"
+    ],
+    "paper.attribute.grid_pattern": [
+      "towel.attribute.white"
+    ]
+  }
+}
