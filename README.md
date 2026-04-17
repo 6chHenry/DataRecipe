@@ -1,4 +1,5 @@
 # Data Recipe for Causal Data Generation
+<img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/d091effd-ad6c-4c23-aff5-c301a4d8d860" />
 
 This project constructs **causal graphs** from object attributes and affordances, and then generates **task, emergency, and recovery text** based on those graphs.
 It supports **automatic object discovery**, multiple **LLM-assisted causal graph construction strategies**, and optional **visualization**.
